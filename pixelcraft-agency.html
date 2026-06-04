@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PixelCraft Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #F5F2EB;
+      --ink:     #0D0D0D;
+      --accent:  #3D3BF3;
+      --gold:    #E8A838;
+      --muted:   #6B6860;
+      --card-bg: #EDEAE0;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* clearfix helper */
+    .cf::after { content: ''; display: table; clear: both; }
+
+    /* ─── UTILITY ───────────────────────────────────────── */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HEADER / NAVBAR
+    ═══════════════════════════════════════════════════ */
+    header {
+      background: var(--cream);
+      border-bottom: 1.5px solid rgba(13,13,13,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 0;
+    }
+
+    .nav-inner {
+      height: 68px;
+      position: relative;
+    }
+
+    /* Logo — floated left */
+    .nav-logo {
+      float: left;
+      line-height: 68px;
+      text-decoration: none;
+    }
+    .nav-logo span.word {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span.dot {
+      color: var(--accent);
+    }
+    .nav-logo span.sub {
+      font-family: 'Syne', sans-serif;
+      font-weight: 400;
+      font-size: 1.25rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* Nav links — floated right */
+    nav.main-nav {
+      float: right;
+      line-height: 68px;
+    }
+    nav.main-nav a {
+      display: inline-block;
+      margin-left: 36px;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    nav.main-nav a:hover { color: var(--ink); }
+    nav.main-nav a.nav-cta {
+      background: var(--accent);
+      color: var(--white);
+      padding: 9px 22px;
+      border-radius: 2px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+    nav.main-nav a.nav-cta:hover {
+      background: #2927e0;
+      transform: translateY(-1px);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════════════ */
+    .hero {
+      padding: 96px 0 100px;
+      overflow: visible;
+    }
+
+    /* Hero: text side (left, ~55%) */
+    .hero-text {
+      float: left;
+      width: 55%;
+      padding-right: 48px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(13,13,13,0.12);
+      border-radius: 2px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 5px 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      line-height: 1.06;
+      letter-spacing: -2px;
+      color: var(--ink);
+      margin-bottom: 24px;
+      /* prevent text from bleeding outside its float column */
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .hero-text h1 .highlight {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 420px;
+      margin-bottom: 40px;
+      line-height: 1.75;
+    }
+
+    /* CTA buttons — using float */
+    .hero-ctas { overflow: hidden; margin-bottom: 56px; }
+    .btn-primary {
+      float: left;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 14px 30px;
+      border-radius: 2px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+      margin-right: 14px;
+    }
+    .btn-primary:hover { background: #1a1a1a; transform: translateY(-2px); }
+
+    .btn-secondary {
+      float: left;
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 14px 30px;
+      border-radius: 2px;
+      border: 1.5px solid rgba(13,13,13,0.2);
+      letter-spacing: 0.02em;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+    /* Stat strip — using floats */
+    .hero-stats { overflow: hidden; }
+    .stat-item { float: left; margin-right: 40px; }
+    .stat-item .num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.9rem;
+      color: var(--ink);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .stat-item .num sup {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .stat-item .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+    .stat-divider {
+      float: left;
+      width: 1.5px;
+      height: 40px;
+      background: rgba(13,13,13,0.1);
+      margin: 2px 40px 0 0;
+    }
+
+    /* Hero: image side (right, ~45%) */
+    .hero-visual {
+      float: right;
+      width: 45%;
+      position: relative;
+      /* Must NOT be overflow:hidden — accent card hangs left of this column */
+      overflow: visible;
+      /* Extra left padding so the accent card (-44px) doesn't overflow the page */
+      padding-left: 56px;
+      padding-top: 10px;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      border-radius: 4px;
+      /* overflow:hidden clips the label card at bottom:-14px — remove it */
+      overflow: visible;
+    }
+
+    /* Simulated image using layered CSS */
+    .hero-img-main {
+      width: 100%;
+      padding-bottom: 118%;
+      background:
+        linear-gradient(160deg, #1a1a2e 0%, #16213e 35%, #0f3460 65%, #e94560 100%);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden; /* clip pseudo-elements inside the card only */
+    }
+
+    /* Geometric overlay shapes */
+    .hero-img-main::before {
+      content: '';
+      position: absolute;
+      width: 55%;
+      height: 55%;
+      background: rgba(61,59,243,0.3);
+      border-radius: 50%;
+      top: 15%;
+      left: 20%;
+      filter: blur(40px);
+    }
+    .hero-img-main::after {
+      content: '';
+      position: absolute;
+      width: 70%;
+      height: 3px;
+      background: var(--gold);
+      bottom: 28%;
+      left: 0;
+    }
+
+    .hero-img-label {
+      position: absolute;
+      bottom: -18px;
+      left: 20px;
+      background: var(--white);
+      border: 1.5px solid rgba(13,13,13,0.08);
+      border-radius: 3px;
+      padding: 14px 20px;
+      font-family: 'Syne', sans-serif;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+    }
+    .hero-img-label .big { font-size: 1.4rem; font-weight: 800; color: var(--ink); }
+    .hero-img-label .tiny { font-size: 0.72rem; color: var(--muted); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* Floating accent card — absolutely positioned relative to .hero-visual */
+    .hero-accent-card {
+      position: absolute;
+      top: 22px;
+      left: 0;              /* was -44px which caused overflow; now padding-left on parent handles the gap */
+      background: var(--accent);
+      color: var(--white);
+      padding: 18px 22px;
+      border-radius: 3px;
+      width: 130px;
+      font-family: 'Syne', sans-serif;
+      z-index: 20;
+      box-shadow: 0 8px 24px rgba(61,59,243,0.35);
+    }
+    .hero-accent-card .big { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+    .hero-accent-card .tiny { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; opacity: 0.8; }
+
+    /* ═══════════════════════════════════════════════════
+       SERVICES / FEATURE CARDS  (matches reference layout)
+    ═══════════════════════════════════════════════════ */
+    .services {
+      padding: 80px 0 90px;
+      background: var(--white);
+    }
+
+    .services-header { margin-bottom: 52px; overflow: hidden; }
+    .services-header-left { float: left; width: 50%; }
+    .services-header-right { float: right; width: 42%; padding-top: 8px; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .section-title .accent-word { color: var(--accent); }
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    /* Service cards grid via floats — 2 columns */
+    .services-grid { overflow: hidden; }
+    .service-card {
+      float: left;
+      width: calc(50% - 16px);
+      margin-right: 32px;
+      margin-bottom: 32px;
+      background: var(--card-bg);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .service-card:nth-child(2n) { margin-right: 0; }
+
+    .service-card-img {
+      width: 100%;
+      padding-bottom: 56%;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card-img.beauty {
+      background:
+        linear-gradient(135deg, #006994 0%, #0099cc 50%, #66ccff 100%);
+    }
+    .service-card-img.construction {
+      background:
+        linear-gradient(160deg, #1c1c1c 0%, #3a3a3a 50%, #5a5a5a 100%);
+    }
+    .service-card-img.strategy {
+      background:
+        linear-gradient(135deg, #1a0533 0%, #3d1a6e 50%, #7b3fa0 100%);
+    }
+    .service-card-img.branding {
+      background:
+        linear-gradient(135deg, #0d2137 0%, #1a4a6e 50%, #e8a838 100%);
+    }
+
+    /* Decorative elements inside each card image */
+    .service-card-img::before {
+      content: '';
+      position: absolute;
+      width: 60%;
+      height: 60%;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      top: 20%;
+      left: 20%;
+    }
+    .service-card-img::after {
+      content: '';
+      position: absolute;
+      width: 30%;
+      height: 30%;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      bottom: 14%;
+      right: 14%;
+      transform: rotate(15deg);
+    }
+
+    .service-card-body { padding: 24px 28px 28px; }
+    .service-card-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .service-card-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .card-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .card-link:hover { border-color: var(--accent); }
+
+    /* ═══════════════════════════════════════════════════
+       MARQUEE / TICKER
+    ═══════════════════════════════════════════════════ */
+    .ticker {
+      background: var(--ink);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+    .ticker-track {
+      white-space: nowrap;
+      animation: tickerScroll 22s linear infinite;
+      display: inline-block;
+    }
+    .ticker-track span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.55;
+      margin: 0 28px;
+    }
+    .ticker-track span.dot-sep { color: var(--gold); opacity: 1; margin: 0 6px; }
+    @keyframes tickerScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       ABOUT / WHY US — two-column float
+    ═══════════════════════════════════════════════════ */
+    .about { padding: 88px 0; }
+
+    .about-left {
+      float: left;
+      width: 44%;
+      padding-right: 56px;
+    }
+    .about-right {
+      float: right;
+      width: 52%;
+    }
+
+    .about-left .section-title { margin-bottom: 20px; }
+    .about-left p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-left .btn-primary { float: none; display: inline-block; margin-top: 12px; }
+
+    /* Feature checklist items — float icon + text */
+    .feature-item {
+      overflow: hidden;
+      margin-bottom: 22px;
+      padding: 20px 22px;
+      background: var(--card-bg);
+      border-radius: 3px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .feature-item:hover { border-left-color: var(--accent); }
+    .feature-icon {
+      float: left;
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-right: 18px;
+      position: relative;
+    }
+    .feature-icon::before {
+      content: '✓';
+      position: absolute;
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .feature-item:nth-child(2) .feature-icon { background: var(--gold); }
+    .feature-item:nth-child(3) .feature-icon { background: var(--ink); }
+    .feature-text { overflow: hidden; }
+    .feature-text h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .feature-text p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════ */
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 64px 0 0;
+    }
+
+    /* Footer top — four columns via floats */
+    .footer-top { overflow: hidden; padding-bottom: 52px; border-bottom: 1px solid rgba(245,242,235,0.08); }
+
+    .footer-col {
+      float: left;
+    }
+    .footer-col.brand { width: 29%; padding-right: 32px; }
+    .footer-col.links { width: 17%; }
+    .footer-col.services-list { width: 19%; }
+    .footer-col.contact { width: 27%; padding-left: 16px; }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--cream);
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: rgba(245,242,235,0.45);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    /* Social icons — float */
+    .social-links { overflow: hidden; }
+    .social-link {
+      float: left;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid rgba(245,242,235,0.15);
+      border-radius: 2px;
+      margin-right: 10px;
+      text-decoration: none;
+      color: rgba(245,242,235,0.5);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      position: relative;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .social-link span {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .footer-col h5 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 11px; }
+    .footer-col ul li a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      color: rgba(245,242,235,0.45);
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--cream); }
+
+    .contact-item { margin-bottom: 14px; overflow: hidden; }
+    .contact-dot {
+      float: left;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-top: 7px;
+      margin-right: 12px;
+    }
+    .contact-text {
+      overflow: hidden;
+      font-size: 0.875rem;
+      color: rgba(245,242,235,0.45);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+    .contact-text strong {
+      display: block;
+      color: var(--cream);
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    /* Footer bottom bar */
+    .footer-bottom {
+      padding: 20px 0;
+      overflow: hidden;
+    }
+    .footer-bottom-left {
+      float: left;
+      font-size: 0.8rem;
+      color: rgba(245,242,235,0.25);
+      font-weight: 300;
+    }
+    .footer-bottom-right {
+      float: right;
+      font-size: 0.8rem;
+      color: rgba(245,242,235,0.25);
+      font-weight: 300;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.08em;
+    }
+    .footer-bottom-right span { color: var(--gold); }
+
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER / NAVBAR ────────────────────────────── -->
+  <header>
+    <div class="container">
+      <div class="nav-inner cf">
+        <a href="#" class="nav-logo">
+          <span class="word">Pixel</span><span class="dot">&#9632;</span><span class="sub">Craft</span>
+        </a>
+        <nav class="main-nav">
+          <a href="#">Work</a>
+          <a href="#">Services</a>
+          <a href="#">About</a>
+          <a href="#">Journal</a>
+          <a href="#" class="nav-cta">Get in Touch</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── HERO ──────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container cf" style="padding-bottom: 36px;">
+
+      <!-- LEFT: text -->
+      <div class="hero-text">
+        <span class="hero-badge">&#9632; Award-Winning Studio · Est. 2018</span>
+        <h1>We are a <span class="highlight">Creative</span> Design Agency</h1>
+        <p>We craft bold digital identities for brands that refuse to blend in. Strategy, design, and code — from first pixel to final launch.</p>
+
+        <div class="hero-ctas cf">
+          <a href="#" class="btn-primary">View Our Work</a>
+          <a href="#" class="btn-secondary">Our Services &rarr;</a>
+        </div>
+
+        <div class="hero-stats cf">
+          <div class="stat-item">
+            <div class="num">12<sup>+</sup></div>
+            <div class="label">Years Active</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="num">240<sup>+</sup></div>
+            <div class="label">Projects Done</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="num">98<sup>%</sup></div>
+            <div class="label">Client Retention</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: visual -->
+      <div class="hero-visual">
+        <div class="hero-accent-card">
+          <div class="big">48h</div>
+          <div class="tiny">Avg. Response</div>
+        </div>
+        <div class="hero-img-wrap">
+          <div class="hero-img-main"></div>
+          <div class="hero-img-label">
+            <div class="big">PixelCraft</div>
+            <div class="tiny">Create. Develop. Design.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── TICKER ─────────────────────────────────────── -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Brand Identity</span><span class="dot-sep">◆</span>
+      <span>Web Design</span><span class="dot-sep">◆</span>
+      <span>UI / UX</span><span class="dot-sep">◆</span>
+      <span>Motion Graphics</span><span class="dot-sep">◆</span>
+      <span>Digital Strategy</span><span class="dot-sep">◆</span>
+      <span>Development</span><span class="dot-sep">◆</span>
+      <span>Visual Identity</span><span class="dot-sep">◆</span>
+      <span>Creative Direction</span><span class="dot-sep">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span>Brand Identity</span><span class="dot-sep">◆</span>
+      <span>Web Design</span><span class="dot-sep">◆</span>
+      <span>UI / UX</span><span class="dot-sep">◆</span>
+      <span>Motion Graphics</span><span class="dot-sep">◆</span>
+      <span>Digital Strategy</span><span class="dot-sep">◆</span>
+      <span>Development</span><span class="dot-sep">◆</span>
+      <span>Visual Identity</span><span class="dot-sep">◆</span>
+      <span>Creative Direction</span><span class="dot-sep">◆</span>
+    </div>
+  </div>
+
+  <!-- ─── SERVICES ───────────────────────────────────── -->
+  <section class="services">
+    <div class="container">
+
+      <div class="services-header cf">
+        <div class="services-header-left">
+          <p class="section-label">What We Do</p>
+          <h2 class="section-title">Crafted with <span class="accent-word">Purpose</span>,<br>Built to Last</h2>
+        </div>
+        <div class="services-header-right">
+          <p class="section-desc">Every project we take on is a chance to make something genuinely remarkable. Working closely with you — from strategy to final pixel — to build experiences your audience won't forget.</p>
+        </div>
+      </div>
+
+      <div class="services-grid cf">
+
+        <div class="service-card">
+          <div class="service-card-img beauty"></div>
+          <div class="service-card-body">
+            <h3>Beauty &amp; Aesthetics</h3>
+            <p>We strive to create the most beautiful websites for all your needs. Working closely with you to design and develop an amazing website for your business.</p>
+            <a href="#" class="card-link">Explore &rarr;</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-img construction"></div>
+          <div class="service-card-body">
+            <h3>Construction &amp; Dev</h3>
+            <p>Built by our team of professional developers, we ensure the most rigorous and modern websites. Built from scratch using semantic HTML and CSS. Only the best for you.</p>
+            <a href="#" class="card-link">Explore &rarr;</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-img strategy"></div>
+          <div class="service-card-body">
+            <h3>Digital Strategy</h3>
+            <p>We map your brand's digital journey end-to-end — from audience research and competitor analysis to conversion funnels that drive real growth.</p>
+            <a href="#" class="card-link">Explore &rarr;</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-img branding"></div>
+          <div class="service-card-body">
+            <h3>Brand Identity</h3>
+            <p>Logos, guidelines, and visual systems that define who you are at a glance. We don't just design marks — we build legacies that stand the test of time.</p>
+            <a href="#" class="card-link">Explore &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT / WHY US ─────────────────────────────── -->
+  <section class="about">
+    <div class="container cf">
+
+      <div class="about-left">
+        <p class="section-label">Why PixelCraft</p>
+        <h2 class="section-title">Pixels with <span class="accent-word">Purpose</span></h2>
+        <p>We are a team of designers, developers, and strategists who believe that great design is more than aesthetics — it's the backbone of every successful brand.</p>
+        <p>Since 2018 we have partnered with startups, scale-ups, and enterprises across 30+ countries to deliver digital products that move the needle.</p>
+        <a href="#" class="btn-primary">Our Story &rarr;</a>
+      </div>
+
+      <div class="about-right">
+        <div class="feature-item cf">
+          <div class="feature-icon"></div>
+          <div class="feature-text">
+            <h4>Strategy-First Approach</h4>
+            <p>Every visual decision is backed by research and aligned with your business goals before a single pixel is placed.</p>
+          </div>
+        </div>
+        <div class="feature-item cf">
+          <div class="feature-icon"></div>
+          <div class="feature-text">
+            <h4>Pixel-Perfect Execution</h4>
+            <p>Our developers hand-code every component — no bloated page builders, no shortcuts, no compromises on quality.</p>
+          </div>
+        </div>
+        <div class="feature-item cf">
+          <div class="feature-icon"></div>
+          <div class="feature-text">
+            <h4>Long-Term Partnership</h4>
+            <p>We remain your creative partner after launch — iterating, optimising, and growing with you as your brand evolves.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-top cf">
+
+        <!-- Brand column -->
+        <div class="footer-col brand">
+          <div class="footer-logo">Pixel<span>&#9632;</span>Craft</div>
+          <p class="footer-tagline">Bold design. Rigorous code. Brands that endure. We exist to make your digital presence impossible to ignore.</p>
+          <div class="social-links cf">
+            <a href="#" class="social-link"><span>Tw</span></a>
+            <a href="#" class="social-link"><span>Li</span></a>
+            <a href="#" class="social-link"><span>Dri</span></a>
+            <a href="#" class="social-link"><span>Gh</span></a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div class="footer-col links">
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Our Work</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Journal</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Services list -->
+        <div class="footer-col services-list">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Brand Identity</a></li>
+            <li><a href="#">UI / UX Design</a></li>
+            <li><a href="#">Development</a></li>
+            <li><a href="#">Digital Strategy</a></li>
+            <li><a href="#">Motion &amp; Video</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col contact">
+          <h5>Contact</h5>
+          <div class="contact-item cf">
+            <div class="contact-dot"></div>
+            <div class="contact-text"><strong>Email</strong>hello@pixelcraft.agency</div>
+          </div>
+          <div class="contact-item cf">
+            <div class="contact-dot"></div>
+            <div class="contact-text"><strong>Phone</strong>+1 (415) 000-1234</div>
+          </div>
+          <div class="contact-item cf">
+            <div class="contact-dot"></div>
+            <div class="contact-text"><strong>Studio</strong>340 Pine Street, San Francisco, CA 94104</div>
+          </div>
+          <div class="contact-item cf">
+            <div class="contact-dot" style="background: var(--gold);"></div>
+            <div class="contact-text"><strong>Hours</strong>Mon – Fri, 9am – 6pm PST</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom cf">
+        <div class="footer-bottom-left">&copy; 2026 PixelCraft Agency. All rights reserved.</div>
+        <div class="footer-bottom-right"><span>Create.</span> Develop. Design.</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
